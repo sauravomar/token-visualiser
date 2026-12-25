@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token visualiser</title>
+<meta name="description" content="See how GPT models split your text into tokens, with every token ID.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23ffd84d' d='M0 3h6v10H0z'/><path fill='%2374c7ff' d='M6 3h4v10H6z'/><path fill='%23ff9ec4' d='M10 3h6v10h-6z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Token visualiser</h1>
+  <p>Language models don’t read words. They read numbered pieces of text called tokens. Type something to see the pieces.</p>
+</header>
+<main>
+  <section class="input" aria-label="Your text">
+    <div class="row">
+      <label for="text">Your text</label>
+      <button id="clear" class="plain">Clear</button>
+    </div>
+    <textarea id="text" spellcheck="false" placeholder="Type or paste text here"></textarea>
+    <div class="samples" role="group" aria-label="Load an example">
+      <span>Examples:</span>
+      <button class="plain" data-sample="english">English</button>
+      <button class="plain" data-sample="hindi">Hindi</button>
+      <button class="plain" data-sample="code">Code</button>
+      <button class="plain" data-sample="emoji">Emoji</button>
+      <button class="plain" data-sample="numbers">Numbers</button>
+    </div>
+    <label for="encoding">Tokenizer</label>
+    <select id="encoding">
+      <option value="o200k_base">GPT-5, GPT-4.1, GPT-4o (o200k_base)</option>
+      <option value="cl100k_base">GPT-4, GPT-3.5 Turbo (cl100k_base)</option>
+      <option value="r50k_base">GPT-2, GPT-3 (r50k_base)</option>
+    </select>
+    <p class="note">Everything runs in your browser. Your text isn’t sent anywhere.</p>
+  </section>
+
+  <section class="output" aria-label="Tokens">
+    <div class="row">
+      <p id="summary" role="status">Loading tokenizer…</p>
+      <div class="controls">
+        <label class="check"><input type="checkbox" id="ids" checked> Show IDs</label>
+        <button id="copy" class="plain">Copy IDs</button>
+      </div>
+    </div>
+    <div id="tokens" class="show-ids" role="group" aria-label="Tokens in order. Use the arrow keys to move between them."></div>
+    <p id="limit" class="note" hidden></p>
+    <div id="detail" hidden></div>
+  </section>
+
+  <section class="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">Same text, different tokenizers</h2>
+    <p>Newer vocabularies usually need fewer tokens, most of all for languages other than English.</p>
+    <button id="compare">Compare all three</button>
+    <dl id="bars" hidden></dl>
+  </section>
+</main>
+<footer>
+  <p>Claude, Gemini and Llama use their own tokenizers, so their counts will differ. Chat apps also add a few hidden tokens around each message.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

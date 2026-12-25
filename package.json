@@ -1,0 +1,16 @@
+{
+  "name": "token-visualiser",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-encodings.mjs",
+    "test": "node scripts/test.mjs",
+    "start": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "gpt-tokenizer": "4.1.2",
+    "tiktoken": "1.0.22"
+  }
+}
